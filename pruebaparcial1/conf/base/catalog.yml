@@ -27,6 +27,8 @@ vehiculos_raw:
   load_args:
     encoding: "utf-8"
 
+# Capa intermediate
+
 envios_inter:
   type: pandas.ParquetDataset
   filepath: data/02_intermediate/envios_limpios.parquet
@@ -42,3 +44,14 @@ rutas_inter:
 vehiculos_inter:
   type: pandas.ParquetDataset
   filepath: data/02_intermediate/vehiculos_limpios.parquet
+
+# --- CAPA PRIMARY (Salida Integrada) ---
+master_table:
+  type: pandas.ParquetDataset
+  filepath: data/03_primary/master_table.parquet
+
+# CAPA VALIDATION
+
+reporte_validacion:
+  type: json.JSONDataset
+  filepath: data/08_reporting/validacion_final.json
